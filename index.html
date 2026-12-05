@@ -2,11 +2,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%8E%93%3C/text%3E%3C/svg%3E">
 <meta name="theme-color" content="#0b1f4b">
-<<<<<<< HEAD
 <title>Bilimdonlar oʻyini hisobi</title>
-=======
-<title>Shaxsiy oʻyin hisobi</title>
->>>>>>> b4e003f1447e3e968c25e51a66d18f40e14c8fbf
 <style>
 :root{--bg:#f3f6fc;--card:#fff;--tx:#0b1f4b;--mu:#64748b;--ac:#2456f5;--nv:#0b1f4b;--ln:#e2e8f4;--soft:#eaf0ff;--ok:#16a34a;--no:#dc2626;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 *{box-sizing:border-box}body{margin:0;font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--tx)}
@@ -56,14 +52,9 @@ function quals(g,st){const T=TT[st],gs=g.g[st].filter(x=>x.length),S=a=>[...a].s
  if(st=='semi')return gs.flatMap(x=>S(x).slice(0,3));
  const q=[],th=[];gs.forEach(x=>{const s=S(x);q.push(...s.slice(0,2));if(s[2])th.push(s[2])});
  return q.concat(S(th).slice(0,Math.max(0,12-2*gs.length)))}
-<<<<<<< HEAD
 function mkSemi(g){const S=a=>[...a].sort((x,y)=>cmpL(x,y,3,3)),A=[[],[]],th=[],cp=p=>({pid:p.pid,name:p.name,o:p.o,sc:{}});
  g.g.group.forEach((a,gi)=>{if(!a.length)return;const s=S(a);s.slice(0,2).forEach((p,r)=>A[(gi+r)%2].push(cp(p)));if(s[2])th.push(s[2])});
  shuf(quals(g,'group').filter(p=>th.some(t=>t.pid==p.pid))).forEach(p=>A[A[0].length<=A[1].length?0:1].push(cp(p)));return A}
-=======
-function mkSemi(g){const q=quals(g,'group').map(p=>({pid:p.pid,name:p.name,o:p.o,sc:{}})),cn={};q.forEach(p=>cn[p.o]=(cn[p.o]||0)+1);
- const A=[[],[]];shuf(q).sort((a,b)=>cn[b.o]-cn[a.o]).forEach(p=>{let c=A.filter(x=>x.length<6&&!x.some(y=>y.o==p.o));if(!c.length)c=A.filter(x=>x.length<6);(c.sort((x,y)=>x.length-y.length)[0]||A[0]).push(p)});return A}
->>>>>>> b4e003f1447e3e968c25e51a66d18f40e14c8fbf
 const parse=t=>t.split(/\r?\n/).map(s=>s.replace(/^\s*(\d+[\s.)\-:]+|[-•*]\s*)/,'').trim()).filter(Boolean);
 function place(g,n){const cap=n.length>=25?6:5;n=shuf(n);g.g={group:[0,1,2,3,4,5].map(i=>n.slice(i*cap,i*cap+cap).map(s=>mp(s,i)))}}
 function split(){const d=D.draft;let n=parse(d.raw);if(!d.date||!d.author.trim()||!n.length){msg='Sana, muallif ismi va oʻyinchilar roʻyxatini kiriting.';return}
@@ -125,11 +116,7 @@ function staV(g){let a=0,c=0,w=0,tot=0;const ok=[0,0,0,0,0],ng=[0,0,0,0,0],P={};
  <div class=card><h4>Ballar boʻyicha javoblar</h4>${[4,3,2,1,0].map(i=>`<div class=row style="margin-bottom:8px"><b style="width:28px">${NOM[i]}</b><div style="flex:1"><div class=bar style="width:${ok[i]/mx*100}%;min-width:2px"></div><div class="bar w" style="width:${ng[i]/mx*100}%;min-width:2px;margin-top:3px"></div></div><span class=mu>${ok[i]} / ${ng[i]}</span></div>`).join('')}<p class=mu>Koʻk — toʻgʻri, qizil — xato</p></div></div>
  <div class=card><h4>Eng koʻp javob bergan oʻyinchilar</h4><div class=sc><table><tr><th>Ball</th><th>Eng koʻp toʻgʻri</th><th>Eng koʻp xato</th></tr>${[4,3,2,1,0].map(i=>`<tr><td><b>${NOM[i]}</b></td><td>${ld('ok',i)}</td><td>${ld('ng',i)}</td></tr>`).join('')}</table></div></div>`}
 function arcV(){return `<div class=card><h3>Barcha oʻyinlar</h3>${D.games.length?`<div class=sc><table><tr><th>Sana</th><th>Muallif</th><th>Oʻyinchi</th><th>Holat</th><th></th></tr>${D.games.map(x=>`<tr><td>${x.date}</td><td>${esc(x.author)}</td><td>${x.g.group.flat().length}</td><td>${SL[x.stage]}</td><td><button class="btn g" data-a=open data-id=${x.id}>Ochish</button> ${D.del==x.id?`<button class="btn r" data-a=del2 data-id=${x.id}>Aniq oʻchirish</button>`:`<button class="btn r" data-a=ask data-id=${x.id}>Oʻchirish</button>`}</td></tr>`).join('')}</table></div>`:'<p class=mu>Hali oʻyin yoʻq.</p>'}</div>`}
-<<<<<<< HEAD
 function render(){const g=G();$('sb').innerHTML='<h1>🎓 Bilimdonlar hisobi</h1>'+NAV.map(([v,t])=>`<button class="${D.view==v?'on':''}" data-a=nav data-v=${v}>${t}</button>`).join('');
-=======
-function render(){const g=G();$('sb').innerHTML='<h1>🎓 Shaxsiy oʻyin hisobi</h1>'+NAV.map(([v,t])=>`<button class="${D.view==v?'on':''}" data-a=nav data-v=${v}>${t}</button>`).join('');
->>>>>>> b4e003f1447e3e968c25e51a66d18f40e14c8fbf
  let b;if(D.view=='new')b=newV(g);else if(D.view=='arc')b=arcV();else if(!g)b='<div class=card>Avval “Oʻyin yaratish” boʻlimida oʻyin yarating yoki arxivdan tanlang.</div>';else b=D.view=='play'?playV(g):D.view=='res'?resV(g):staV(g);
  $('mn').innerHTML=(g&&!['new','arc'].includes(D.view)?`<p class=mu>${g.date} · ${esc(g.author)}</p>`:'')+(msg?`<div class="card wn">${msg}</div>`:'')+b}
 render();
