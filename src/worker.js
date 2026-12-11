@@ -6,12 +6,16 @@ export default {
   async fetch(req, env) {
     const u = new URL(req.url);
     if (!u.pathname.startsWith('/api/')) return env.ASSETS.fetch(req);
-    const method = req.method;
+      const method = req.method;
+    const pw = String(env.ADMIN_PASSWORD || '').trim();
+
+    // Tekshiruv uchun (parolning oʻzi koʻrsatilmaydi)
+    if (u.pathname === '/api/status') return J({ db: !!env.DB, admin_password_set: !!pw, ascii_only: /^[\x20-\x7e]*$/.test(pw) });
 
     // Yozish faqat boshlovchi paroli bilan; oʻqish hamma uchun ochiq
     if (method !== 'GET' && method !== 'HEAD') {
-      const k = req.headers.get('x-admin-key') || '';
-      if (!env.ADMIN_PASSWORD || k !== env.ADMIN_PASSWORD) return J({ error: 'auth' }, 401);
+      const k = (req.headers.get('x-admin-key') || '').trim();
+      if (!pw || k !== pw) return J({ error: 'auth' }, 401);
     }
 
     try {
