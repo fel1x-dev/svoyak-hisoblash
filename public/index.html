@@ -1,0 +1,151 @@
+<!DOCTYPE html><html lang="uz"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%8E%93%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#0b1f4b">
+<title>Bilimdonlar oʻyini hisobi</title>
+<style>
+:root{--bg:#f3f6fc;--card:#fff;--tx:#0b1f4b;--mu:#64748b;--ac:#2456f5;--nv:#0b1f4b;--ln:#e2e8f4;--soft:#eaf0ff;--ok:#16a34a;--no:#dc2626;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--tx)}
+.app{display:flex;min-height:100vh}aside{width:230px;background:#0b1f4b;padding:20px 14px;position:sticky;top:0;height:100vh;flex:none}
+aside h1{font-size:17px;color:#fff;margin:0 8px 18px}aside button{display:block;width:100%;text-align:left;background:none;border:0;color:#c7d4f5;padding:11px 12px;border-radius:10px;font:inherit;cursor:pointer;margin-bottom:4px}
+aside button.on,aside button:hover{background:var(--ac);color:#fff}main{flex:1;padding:24px;min-width:0;max-width:1250px}
+.card{background:var(--card);border:1px solid var(--ln);border-radius:16px;padding:18px;margin-bottom:16px;box-shadow:0 2px 10px #0b1f4b0d}
+h3,h4{margin:0 0 10px}.mu{color:var(--mu);font-size:13px}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.sp{flex:1}
+input,textarea{width:100%;font:inherit;color:var(--tx);background:var(--bg);border:1px solid var(--ln);border-radius:10px;padding:9px 12px}label{display:block;font-size:13px;color:var(--mu);margin-bottom:10px}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.btn{background:var(--ac);color:#fff;border:0;border-radius:10px;padding:9px 16px;font:inherit;cursor:pointer}.btn.g{background:var(--soft);color:var(--ac)}.btn.r{background:#fee2e2;color:var(--no)}.btn:disabled{opacity:.6}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}.pr{display:flex;gap:6px;align-items:center;margin-bottom:6px}.nu{width:22px;color:var(--mu);font-size:13px}
+.x{border:0;background:#fee2e2;color:var(--no);border-radius:8px;width:32px;height:34px;cursor:pointer}
+.tabs{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}.tabs button{border:1px solid var(--ln);background:var(--card);color:var(--tx);padding:9px 18px;border-radius:999px;font:inherit;cursor:pointer}.tabs button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+.sc{overflow-x:auto}table{width:100%;border-collapse:collapse}td,th{padding:5px 3px;border-bottom:1px solid var(--ln);text-align:center;white-space:nowrap}th{font-size:12px}td.nm{text-align:left;font-weight:600;padding-right:10px}tr.ql{background:var(--soft)}
+.q{width:34px;height:30px;border-radius:8px;border:1px solid var(--ln);background:var(--bg);cursor:pointer;font-weight:700}.q.p{background:#dcfce7;color:var(--ok);border-color:#86efac}.q.n{background:#fee2e2;color:var(--no);border-color:#fca5a5}
+i{font-size:11px;font-style:normal;padding:1px 6px;border-radius:99px;margin-left:4px}.lz{background:var(--soft);color:var(--ac)}.dz{background:var(--ln);color:var(--mu)}
+tr.tie{background:#f3d98b66}.wn{background:#fff7e0;color:#7a5200;border-color:#f3d98b}
+.kp{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px;margin-bottom:16px}.kp div{background:var(--card);border:1px solid var(--ln);border-radius:14px;padding:14px}.kp b{font-size:26px;color:var(--ac);display:block}
+.pod{display:flex;gap:12px;align-items:flex-end;justify-content:center;margin:10px 0 20px}.pd{width:130px;background:linear-gradient(#2456f5,#0b1f4b);color:#fff;border-radius:14px 14px 0 0;padding:10px;text-align:center;display:flex;flex-direction:column;justify-content:flex-end}.pd b{font-size:26px}
+.bar{height:12px;border-radius:6px;background:var(--ac)}.bar.w{background:var(--no)}.trk{flex:1;background:var(--soft);border-radius:6px}
+@media(max-width:760px){.app{flex-direction:column}aside{width:100%;height:auto;position:static;display:flex;overflow-x:auto;gap:4px;padding:10px}aside h1{display:none}aside button{white-space:nowrap;width:auto}main{padding:14px}.f2{grid-template-columns:1fr}}
+</style></head><body><div class="app"><aside id="sb"></aside><main id="mn"></main></div>
+<script>
+const NOM=[10,20,30,40,50],TT={group:3,semi:5,final:6},LB={group:'Yarim finalga',semi:'Finalga',final:'Podiumga'},SN={group:'Guruh bosqichi',semi:'Yarim final',final:'Final'},SL={setup:'Tayyorgarlik',group:'Guruh bosqichi',semi:'Yarim final',final:'Final',done:'Tugagan'};
+const FB={group:'Guruh oʻyinlari tugadi — yarim final guruhlarini tayyorlash',semi:'Yarim final tugadi — finalni tayyorlash',final:'Oʻyinni tugatish'};
+const NAV=[['new','＋ Oʻyin yaratish'],['live','🔴 Joriy oʻyinlar'],['play','▶ Oʻyin jadvali'],['res','🏆 Natijalar'],['sta','📊 Statistika'],['arc','🗂 Arxiv']];
+const today=new Date().toISOString().slice(0,10),$=i=>document.getElementById(i);
+let U=Date.now(),D=null,msg='',ADM=false,lastS={},pt=null,sync='',lastL='';
+try{D=JSON.parse(localStorage.getItem('oyin1'))}catch(e){}
+D=D||{games:[],cur:null,view:'new',tab:'group',draft:{date:today,author:'',raw:''}};D.games=[];
+const save=()=>{try{localStorage.setItem('oyin1',JSON.stringify({...D,games:[]}))}catch(e){}qpush()};
+const KEY=()=>{try{return localStorage.getItem('oyin_key')||''}catch(e){return''}};
+async function api(u,o){o=o||{};const r=await fetch(u,{...o,headers:{'content-type':'application/json','x-admin-key':KEY(),...(o.headers||{})}});if(!r.ok)throw new Error(r.status);return r.json()}
+function qpush(){if(!ADM)return;const g=G();if(!g||!g.g)return;const s=JSON.stringify(g);if(lastS[g.id]===s)return;try{localStorage.setItem('oyin_pend',s)}catch(e){}sync='… saqlanmoqda';clearTimeout(pt);pt=setTimeout(()=>flush(g.id),300);const el=$('sy');if(el)el.textContent=sync}
+async function flush(id){const g=D.games.find(x=>x.id==id);if(!g||!g.g)return;const s=JSON.stringify(g);try{await api('/api/games/'+id,{method:'PUT',body:s});lastS[id]=s;sync='✓ bazaga saqlandi';try{localStorage.removeItem('oyin_pend')}catch(e){}}catch(e){sync='⚠ saqlanmadi, qayta urinilmoqda…';setTimeout(()=>flush(id),3000)}const el=$('sy');if(el)el.textContent=sync}
+async function load(id){const r=await api('/api/games/'+id),i=D.games.findIndex(x=>x.id==id);r.id=r.id||+id;if(i<0)D.games.unshift(r);else D.games[i]=r;lastS[id]=JSON.stringify(r)}
+async function loadAll(){await Promise.all(D.games.filter(x=>!x.g).map(x=>load(x.id).catch(()=>{})))}
+async function refreshList(){const L=await api('/api/games'),b=JSON.stringify(L.map(x=>[x.id,x.stage,x.updated])),loc=ADM?D.games.filter(x=>x.g&&!L.some(s=>s.id==x.id)&&lastS[x.id]!==JSON.stringify(x)):[];D.games=[...loc,...L.map(s=>{const o=D.games.find(x=>x.id==s.id&&x.g);return o&&(ADM||s.id==D.cur)?o:s})];const ch=b!==lastL;lastL=b;return ch}
+async function poll(){try{const g=G();
+ if(!ADM&&g&&g.g&&['play','res','sta'].includes(D.view)){const r=await api(`/api/games/${D.cur}?since=${g.updated||0}`);if(!r.same){r.id=r.id||D.cur;if(r.stage!=g.stage&&r.stage!='setup')D.tab=r.stage=='done'?'final':r.stage;if(r.stage=='done'&&g.stage!='done')D.view='res';D.games[D.games.findIndex(x=>x.id==D.cur)]=r;render()}}
+ else if(['live','arc'].includes(D.view)&&await refreshList())render()}catch(e){}}
+const pc=x=>x.g?x.g.group.flat().length:x.players||0;
+const hd=g=>`<p class=mu>${g.date} · ${esc(g.author)} ${ADM?`· <span id=sy>${sync}</span> · Kuzatuv havolasi: <input readonly style="max-width:340px;padding:3px 8px" value="${location.origin}/#g-${g.id}" onfocus="this.select()">`:'· 🔴 jonli kuzatuv'}</p>`;
+function liveV(){const L=D.games.filter(x=>x.stage!='done');return `<div class=card><h3>Joriy oʻyinlar</h3>${L.length?`<div class=grid>${L.map(x=>`<div class=card style="margin:0"><div class=row><b>${x.date}</b><span class=sp></span><i class=lz>${x.stage=='setup'?'Tayyorgarlik':'🔴 Jonli · '+SL[x.stage]}</i></div><p class=mu>Muallif: ${esc(x.author)} · ${pc(x)} oʻyinchi</p><button class=btn data-a=open data-id=${x.id}>${ADM?'Davom ettirish':'Kuzatish'}</button></div>`).join('')}</div>`:'<p class=mu>Hozir davom etayotgan oʻyin yoʻq.</p>'}</div>`}
+const loginV=()=>`<div class=card style="max-width:420px"><h3>Boshlovchi kirishi</h3><p class=mu>Oʻyin yaratish va ball qoʻyish uchun parol kerak. Kuzatish uchun parol shart emas.</p><label>Parol<input id=pw type=password></label><button class=btn data-a=login>Kirish</button></div>`;
+async function boot(){$('mn').textContent='Yuklanmoqda…';
+ if(KEY()){try{await api('/api/login',{method:'POST',body:'{}'});ADM=true}catch(e){}}
+ try{await refreshList()}catch(e){msg='Server bilan aloqa yoʻq.'}
+ const pd=ADM&&localStorage.getItem('oyin_pend');
+ if(pd){try{const x=JSON.parse(pd),i=D.games.findIndex(y=>y.id==x.id);if(i<0)D.games.unshift(x);else D.games[i]=x;await flush(x.id)}catch(e){}}
+ const m=location.hash.match(/^#g-(\d+)$/);if(m){D.cur=+m[1];D.view='play'}
+ if(D.cur&&!(G()&&G().g)){try{await load(D.cur)}catch(e){D.cur=null}}
+ if(D.view=='sta'&&D.sta=='all')await loadAll();
+ render();setInterval(poll,5000)}
+const G=()=>D.games.find(x=>x.id==D.cur);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+const shuf=a=>{a=[...a];for(let i=a.length;i>1;i--){const j=Math.random()*i|0;[a[i-1],a[j]]=[a[j],a[i-1]]}return a};
+const mp=(n,o)=>({pid:++U,name:n,o,sc:{}});
+const val=(p,t,i)=>(p.sc[t]||[])[i]||0,tsum=(p,t)=>NOM.reduce((s,n,i)=>s+val(p,t,i)*n,0),tans=(p,t)=>NOM.filter((n,i)=>val(p,t,i)).length;
+const tt=(p,ts)=>ts.reduce((s,t)=>s+tsum(p,t),0),mt=T=>[...Array(T).keys()];
+const key=(p,ts)=>[ts.every(t=>!tans(p,t))?-1e9:tt(p,ts),...[4,3,2,1,0].map(i=>ts.filter(t=>val(p,t,i)==1).length)];
+function cmpL(a,b,T,L){const lv=[mt(T),[T],[T+1]];for(let l=0;l<=Math.min(L,2);l++){const x=key(a,lv[l]),y=key(b,lv[l]);for(let i=0;i<6;i++)if(x[i]!=y[i])return y[i]-x[i]}return L>2?(b.man|0)-(a.man|0):0}
+function pl(g,st,L){const T=TT[st],gs=g.g[st].filter(x=>x.length),S=a=>[...a].sort((x,y)=>cmpL(x,y,T,L));
+ if(st=='final')return gs.length?[{a:S(gs[0]),c:[1,2,3]}]:[];
+ if(st=='semi')return gs.map(x=>({a:S(x),c:[3]}));
+ const r=gs.map(x=>({a:S(x),c:[2]})),th=gs.map(x=>S(x)[2]).filter(Boolean),sl=Math.max(0,12-2*gs.length);
+ if(sl&&sl<th.length)r.push({a:S(th),c:[sl],th:1});return r}
+function ties(g,st,L,th){const T=TT[st],s=new Set();pl(g,st,L).filter(x=>!th||x.th).forEach(({a,c})=>c.forEach(k=>{if(k<a.length&&!cmpL(a[k-1],a[k],T,L))a.forEach(p=>{if(!cmpL(p,a[k-1],T,L))s.add(p.pid)})}));return s}
+function quals(g,st){const T=TT[st],gs=g.g[st].filter(x=>x.length),S=a=>[...a].sort((x,y)=>cmpL(x,y,T,3));
+ if(st=='semi')return gs.flatMap(x=>S(x).slice(0,3));
+ const q=[],th=[];gs.forEach(x=>{const s=S(x);q.push(...s.slice(0,2));if(s[2])th.push(s[2])});
+ return q.concat(S(th).slice(0,Math.max(0,12-2*gs.length)))}
+function mkSemi(g){const S=a=>[...a].sort((x,y)=>cmpL(x,y,3,3)),A=[[],[]],th=[],cp=p=>({pid:p.pid,name:p.name,o:p.o,sc:{}});
+ g.g.group.forEach((a,gi)=>{if(!a.length)return;const s=S(a);s.slice(0,2).forEach((p,r)=>A[(gi+r)%2].push(cp(p)));if(s[2])th.push(s[2])});
+ shuf(quals(g,'group').filter(p=>th.some(t=>t.pid==p.pid))).forEach(p=>A[A[0].length<=A[1].length?0:1].push(cp(p)));return A}
+const parse=t=>t.split(/\r?\n/).map(s=>s.replace(/^\s*(\d+[\s.)\-:]+|[-•*]\s*)/,'').trim()).filter(Boolean);
+function place(g,n){const cap=n.length>=25?6:5;n=shuf(n);g.g={group:[0,1,2,3,4,5].map(i=>n.slice(i*cap,i*cap+cap).map(s=>mp(s,i)))}}
+function split(){const d=D.draft;let n=parse(d.raw);if(!d.date||!d.author.trim()||!n.length){msg='Sana, muallif ismi va oʻyinchilar roʻyxatini kiriting.';return}
+ if(n.length>36){n=n.slice(0,36);msg='36 tadan ortiq oʻyinchi kiritildi: faqat dastlabki 36 tasi olindi.'}
+ let g=G();if(!(g&&g.stage=='setup')){g={id:Date.now()};D.games.unshift(g);D.cur=g.id}
+ Object.assign(g,{date:d.date,author:d.author.trim(),stage:'setup',fin:{}});place(g,n)}
+function fin(g){const st=g.stage;g.fin[st]=1;if(ties(g,st,3).size){msg='Tenglik bor: qoʻshimcha mavzu ochildi yoki “'+LB[st]+'” tugmasi bilan boshlovchi tanlaydi.';return}
+ if(st=='group'){g.g.semi=mkSemi(g);g.stage='semi';D.tab='semi'}
+ else if(st=='semi'){g.g.final=[quals(g,'semi').map(p=>({pid:p.pid,name:p.name,o:0,sc:{}}))];g.stage='final';D.tab='final'}
+ else{g.stage='done';D.view='res'}}
+async function act(a,d){msg='';if(!ADM&&!['nav','tab','open','login','gst'].includes(a))return;const g=G();
+ if(a=='nav'){D.view=d.v;if(['live','arc'].includes(d.v))refreshList().then(c=>c&&render()).catch(()=>{});if(d.v=='sta'&&D.sta=='all')loadAll().then(()=>render())}else if(a=='tab')D.tab=d.t;else if(a=='split')split();
+ else if(a=='mix')place(g,g.g.group.flat().map(p=>p.name));
+ else if(a=='rm')g.g.group[d.gi].splice(d.pi,1);
+ else if(a=='start'){if(!g.g.group.flat().length)msg='Guruhlarda oʻyinchi yoʻq.';else{g.stage='group';D.view='play';D.tab='group'}}
+ else if(a=='cell'){const p=g.g[D.tab].flat().find(x=>x.pid==d.p),s=p.sc[d.t]=p.sc[d.t]||[0,0,0,0,0];s[d.i]=s[d.i]==0?1:s[d.i]==1?-1:0}
+ else if(a=='man'){const p=g.g[D.tab].flat().find(x=>x.pid==d.p);p.man=p.man?0:1}
+ else if(a=='fin')fin(g);
+ else if(a=='open'){D.cur=+d.id;try{await load(D.cur)}catch(e){msg='Oʻyin yuklanmadi.'}const x=G();if(x&&x.g){D.view=x.stage=='done'?'res':x.stage=='setup'&&ADM?'new':'play';D.tab=x.stage=='done'?'final':x.stage=='setup'?'group':x.stage}}
+ else if(a=='ask')D.del=d.id;
+ else if(a=='gst'){D.cur=+d.id;D.sta=null;const x=G();if(!(x&&x.g)){try{await load(D.cur)}catch(e){msg='Oʻyin yuklanmadi.'}}D.view='sta'}
+ else if(a=='login'){const k=$('pw').value;try{await api('/api/login',{method:'POST',body:'{}',headers:{'x-admin-key':k}});localStorage.setItem('oyin_key',k);ADM=true;D.view='new'}catch(e){msg='Parol notoʻgʻri.'}}
+ else if(a=='logout'){try{localStorage.removeItem('oyin_key')}catch(e){}ADM=false;D.view='live'}
+ else if(a=='del2'){api('/api/games/'+d.id,{method:'DELETE'}).catch(()=>{});D.games=D.games.filter(x=>x.id!=d.id);if(D.cur==d.id)D.cur=D.games[0]?D.games[0].id:null;D.del=null}
+ save();render();if(['nav','open'].includes(a))scrollTo(0,0)}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&!b.disabled)act(b.dataset.a,b.dataset)});
+document.addEventListener('input',e=>{const f=e.target.dataset.d;if(f&&ADM){D.draft[f]=e.target.value;save()}});
+document.addEventListener('change',e=>{const el=e.target,c=el.dataset.c,g=G();if(c=='sta'){D.sta=el.value=='all'?'all':null;if(D.sta!='all')D.cur=+el.value;save();(D.sta=='all'?loadAll():(G()&&G().g?Promise.resolve():load(D.cur))).catch(()=>{}).then(()=>render());return}if(!c||!ADM)return;msg='';
+ if(c=='rn'){const v=el.value.trim();if(v)g.g.group[el.dataset.gi][el.dataset.pi].name=v}
+ else{const v=el.value.trim(),a=g.g.group[el.dataset.gi];if(v&&a.length<6)a.push(mp(v,+el.dataset.gi))}
+ save();render()});
+function setupV(g){const gs=g.g.group;return `<div class=card><div class=row><h3>Guruhlar (${gs.flat().length} ta oʻyinchi)</h3><span class=sp></span><button class="btn g" data-a=mix>⟳ Qayta aralashtirish</button><button class=btn data-a=start>Oʻyinni boshlash →</button></div><p class=mu>Ismni maydonda tahrirlang, ✕ bilan oʻchiring, toʻlmagan guruhga yangi oʻyinchi qoʻshing (guruhda eng koʻpi 6 ta).</p></div><div class=grid>${gs.map((a,gi)=>`<div class=card><h4>${gi+1}-guruh <span class=mu>${a.length}/6</span></h4>${a.map((p,pi)=>`<div class=pr><span class=nu>${pi+1}</span><input data-c=rn data-gi=${gi} data-pi=${pi} value="${esc(p.name)}"><button class=x data-a=rm data-gi=${gi} data-pi=${pi}>✕</button></div>`).join('')}${a.length<6?`<div class=pr><span class=nu>+</span><input data-c=add data-gi=${gi} placeholder="Oʻyinchi qoʻshish (Enter)"></div>`:''}</div>`).join('')}</div>`}
+function newV(g){const d=D.draft;return `<div class=card><h3>Yangi oʻyin</h3><div class=f2><label>Oʻyin kuni<input type=date data-d=date value="${d.date}"></label><label>Muallif ismi<input data-d=author value="${esc(d.author)}" placeholder="Muallif"></label></div><label>Oʻyinchilar roʻyxati (eng koʻpi 36 ta; har qatorda bittadan, nusxalangan matnni qoʻyish mumkin)<textarea data-d=raw rows=10>${esc(d.raw)}</textarea></label><div class=row><span class=sp></span><button class=btn data-a=split>Guruhlarga boʻlish</button></div></div>`+(g&&g.g&&g.stage=='setup'?setupV(g):'')}
+function stageV(g,st){const T=TT[st],all=g.g[st].flat(),fin=g.fin[st],lock=g.stage!=st||!ADM,Tm=mt(T),
+ T0=fin?ties(g,st,0):new Set,any=(S,t)=>all.some(p=>S.has(p.pid)&&tans(p,t)),
+ T1=fin&&any(T0,T)?ties(g,st,1):new Set,T2=fin&&any(T1,T+1)?ties(g,st,2):new Set,
+ Q=new Set(st=='final'?[...g.g.final[0]].sort((a,b)=>cmpL(a,b,T,3)).slice(0,3).map(p=>p.pid):quals(g,st).map(p=>p.pid)),
+ un=fin?ties(g,st,3):new Set,th3=fin&&st=='group'?ties(g,st,3,1):new Set,thn=th3.size?`<div class="card wn"><b>⚖ Eng yaxshi 3-oʻrinlar uchun tenglik:</b> ${g.g.group.map((a,gi)=>{const p=[...a].sort((x,y)=>cmpL(x,y,3,3))[2];return p&&th3.has(p.pid)?`${gi+1}-guruh: ${esc(p.name)} (${tt(p,[0,1,2])} ball)`:''}).filter(Boolean).join(' • ')}</div>`:'';
+ const cards=g.g[st].map((a,gi)=>{if(!a.length)return'';
+  const x1=a.some(p=>T0.has(p.pid)),x2=a.some(p=>T1.has(p.pid)),mn=a.some(p=>T2.has(p.pid)||p.man),cols=[...Tm,...(x1?[T]:[]),...(x2?[T+1]:[])];
+  const h1=`<tr><th>№</th><th>Oʻyinchi</th><th>Jami</th>${cols.map(t=>`<th colspan=6>${t<T?`${t+1}-mavzu`:`Qoʻshimcha ${t-T+1}`}</th>`).join('')}${mn?'<th></th>':''}</tr>`;
+  const h2=`<tr><th></th><th></th><th></th>${cols.map(()=>NOM.map(n=>`<th class=mu>${n}</th>`).join('')+'<th>Σ</th>').join('')}${mn?'<th></th>':''}</tr>`;
+  const rows=a.map(p=>{const tot=tt(p,Tm),an=Tm.reduce((s,t)=>s+tans(p,t),0),rk=1+a.filter(x=>cmpL(x,p,T,3)<0).length,
+   cell=t=>{const S=t==T?T0:T1;if(t>=T&&!S.has(p.pid))return'<td colspan=6 class=mu>–</td>';return NOM.map((n,i)=>{const v=val(p,t,i);return `<td><button class="q ${v>0?'p':v<0?'n':''}" ${lock?'disabled':`data-a=cell data-p=${p.pid} data-t=${t} data-i=${i}`}>${v>0?'✓':v<0?'✕':''}</button></td>`}).join('')+`<td><b>${tsum(p,t)}</b></td>`};
+   return `<tr class="${Q.has(p.pid)?'ql':''}${un.has(p.pid)?' tie':''}"><td>${rk}</td><td class=nm>${esc(p.name)}</td><td><b>${tot}</b>${tot==0?(an?'<i class=lz>jonli 0</i>':'<i class=dz>jonsiz 0</i>'):''}</td>${cols.map(t=>cell(t)).join('')}${mn?`<td>${T2.has(p.pid)||p.man?`<button class="btn ${p.man?'':'g'}" ${lock?'disabled':`data-a=man data-p=${p.pid}`}>${p.man?'✓ ':''}${LB[st]}</button>`:''}</td>`:''}</tr>`}).join('');
+  const ti=a.filter(p=>un.has(p.pid)),nm=st=='group'?`${gi+1}-guruh`:st=='semi'?`${gi+1}-yarim final guruhi`:'Final guruhi';return `<div class=card style="${ti.length?'border-color:#f3d98b':''}"><h4>${nm}</h4>${ti.length?`<p class=wn style="padding:8px 12px;border-radius:10px;margin:0 0 10px">⚖ Tenglik (${nm}): ${ti.map(p=>esc(p.name)+(th3.has(p.pid)?' (3-oʻrin)':'')).join(', ')}</p>`:''}<div class=sc><table>${h1}${h2}${rows}</table></div></div>`}).join('');
+ return thn+cards+`<div class=card>${un.size?`<p class=wn style="padding:10px;border-radius:10px">⚖ Tenglik: ${g.g[st].map((a,gi)=>{const n=a.filter(p=>un.has(p.pid));return n.length?`${st=='group'?(gi+1)+'-guruh':st=='semi'?(gi+1)+'-yarim final guruhi':'Final'}: ${n.map(p=>esc(p.name)).join(', ')}`:''}).filter(Boolean).join(' • ')}</p>`:''}${lock?`<span class=mu>${ADM?'Bu bosqich yakunlangan.':'🔴 Jonli kuzatuv: natijalar avtomatik yangilanadi.'}</span>`:`<button class=btn data-a=fin>${FB[st]}</button><p class=mu>Bu tugma bosqich oʻyinlari tugaganini bildiradi (barcha savollarga javob berilishi shart emas). Yuqori oʻringa chiqqanlar rangli qatorda koʻrinadi.</p>`}</div>`}
+function playV(g){if(g.stage=='setup')return `<div class=card>${ADM?'Avval guruhlarni shakllantirib, “Oʻyinni boshlash” tugmasini bosing.':'Oʻyin hali boshlanmagan. Sahifa avtomatik yangilanadi.'}</div>`;
+ const R=['group','semi','final'].filter(s=>g.g[s]&&g.g[s].flat().length);if(!R.includes(D.tab))D.tab=R[R.length-1];
+ return `<div class=tabs>${R.map(s=>`<button class="${s==D.tab?'on':''}" data-a=tab data-t=${s}>${SN[s]}</button>`).join('')}</div>`+stageV(g,D.tab)}
+function resV(g){if(g.stage!='done')return '<div class=card>Natijalar oʻyin tugagach (final sahifasida “Oʻyinni tugatish” bosilgach) chiqadi.</div>';
+ const T=6,f=[...g.g.final[0]].sort((a,b)=>cmpL(a,b,T,3)),tots=f.map(p=>tt(p,mt(T))),mx=Math.max(1,...tots),Hh=[150,115,90];
+ return `<div class=card><h3>Final natijalari</h3><div class=pod>${[1,0,2].filter(i=>f[i]).map(i=>`<div class=pd style="height:${Hh[i]+40}px"><b>${i+1}</b><span>${esc(f[i].name)}</span><small>${tots[i]} ball</small></div>`).join('')}</div>
+ <table>${f.map((p,i)=>`<tr><td>${i+1}</td><td class=nm>${esc(p.name)}</td><td style="width:55%"><div class=row><div class=trk><div class="bar ${tots[i]<0?'w':''}" style="width:${Math.max(0,tots[i])/mx*100}%"></div></div></div></td><td><b>${tots[i]}</b></td></tr>`).join('')}</table></div>`}
+const ring=ps=>{const s=ps.reduce((a,p)=>a+p[0],0)||1;let o=0;return `<svg viewBox="0 0 100 100" width=170 height=170 style="transform:rotate(-90deg)"><circle cx=50 cy=50 r=40 fill=none stroke="var(--ln)" stroke-width=14 />${ps.map(([v,c])=>{const l=v/s*251.3,r=`<circle cx=50 cy=50 r=40 fill=none stroke="${c}" stroke-width=14 stroke-dasharray="${l} 251.3" stroke-dashoffset="${-o}"/>`;o+=l;return r}).join('')}</svg>`};
+function staV(g){const all=D.sta=='all',GL=all?D.games.filter(x=>x.g):(g&&g.g?[g]:[]);let a=0,c=0,w=0,tot=0;const ok=[0,0,0,0,0],ng=[0,0,0,0,0],P={};
+ const sel=`<div class=card><div class=row><b>Statistika:</b><select data-c=sta style="padding:8px;border-radius:10px;border:1px solid var(--ln);background:var(--bg);color:var(--tx);font:inherit;max-width:100%"><option value=all ${all?'selected':''}>📊 Jami (barcha oʻyinlar)</option>${D.games.map(x=>`<option value=${x.id} ${!all&&x.id==D.cur?'selected':''}>${x.date} · ${esc(x.author)} · ${SL[x.stage]}</option>`).join('')}</select><span class=mu>${all?GL.length+' ta oʻyin hisobga olindi':''}</span></div></div>`;
+ if(!GL.length)return sel+'<div class=card>Statistika uchun oʻyin tanlang.</div>';
+ GL.forEach(g=>['group','semi','final'].forEach(st=>(g.g[st]||[]).flat().forEach(p=>{const T=TT[st],k=all?p.name.trim().toLowerCase():p.pid,q=P[k]=P[k]||{n:p.name,ok:[0,0,0,0,0],ng:[0,0,0,0,0]};
+  for(let t=0;t<T+2;t++)for(let i=0;i<5;i++){const v=val(p,t,i);if(t<T||v)tot++;if(v){a++;if(v>0){c++;ok[i]++;q.ok[i]++}else{w++;ng[i]++;q.ng[i]++}}}})));
+ const pc=(x,y)=>y?Math.round(x/y*1000)/10+'%':'0%',L=Object.values(P),ld=(k,i)=>{const m=Math.max(0,...L.map(p=>p[k][i]));return m?`${L.filter(p=>p[k][i]==m).map(p=>esc(p.n)).join(', ')} — ${m} ta`:'—'},mx=Math.max(1,...ok,...ng);
+ return sel+`<div class=kp><div>Javob berilgan savollar<b>${a}</b></div><div>Toʻgʻri javoblar<b>${c}</b></div><div>Xato javoblar<b>${w}</b></div><div>Topilgan savollar<b>${pc(c,a)}</b></div><div>Xato javoblar foizi<b>${pc(w,a)}</b></div><div>Javob berilganlar foizi<b>${pc(a,tot)}</b></div></div>
+ <div class=grid><div class=card><h4>Savollar taqsimoti</h4><div class=row>${ring([[c,'#16a34a'],[w,'#dc2626'],[Math.max(0,tot-a),'#9fb0d6']])}<div class=mu>🟢 Toʻgʻri ${c}<br>🔴 Xato ${w}<br>⚪ Javobsiz ${Math.max(0,tot-a)}</div></div></div>
+ <div class=card><h4>Ballar boʻyicha javoblar</h4>${[4,3,2,1,0].map(i=>`<div class=row style="margin-bottom:8px"><b style="width:28px">${NOM[i]}</b><div style="flex:1"><div class=bar style="width:${ok[i]/mx*100}%;min-width:2px"></div><div class="bar w" style="width:${ng[i]/mx*100}%;min-width:2px;margin-top:3px"></div></div><span class=mu>${ok[i]} / ${ng[i]}</span></div>`).join('')}<p class=mu>Koʻk — toʻgʻri, qizil — xato</p></div></div>
+ <div class=card><h4>Eng koʻp javob bergan oʻyinchilar</h4><div class=sc><table><tr><th>Ball</th><th>Eng koʻp toʻgʻri</th><th>Eng koʻp xato</th></tr>${[4,3,2,1,0].map(i=>`<tr><td><b>${NOM[i]}</b></td><td>${ld('ok',i)}</td><td>${ld('ng',i)}</td></tr>`).join('')}</table></div></div>`}
+function arcV(){return `<div class=card><h3>Barcha oʻyinlar</h3>${D.games.length?`<div class=sc><table><tr><th>Sana</th><th>Muallif</th><th>Oʻyinchi</th><th>Holat</th><th></th></tr>${D.games.map(x=>`<tr><td>${x.date}</td><td>${esc(x.author)}</td><td>${pc(x)}</td><td>${SL[x.stage]}</td><td><button class="btn g" data-a=open data-id=${x.id}>Ochish</button> <button class="btn g" data-a=gst data-id=${x.id}>Statistika</button> ${!ADM?'':D.del==x.id?`<button class="btn r" data-a=del2 data-id=${x.id}>Aniq oʻchirish</button>`:`<button class="btn r" data-a=ask data-id=${x.id}>Oʻchirish</button>`}</td></tr>`).join('')}</table></div>`:'<p class=mu>Hali oʻyin yoʻq.</p>'}</div>`}
+function render(){if(!ADM&&D.view=='new')D.view='live';const g=G();$('sb').innerHTML='<h1>🎓 Bilimdonlar hisobi</h1>'+NAV.filter(n=>ADM||n[0]!='new').map(([v,t])=>`<button class="${D.view==v?'on':''}" data-a=nav data-v=${v}>${t}</button>`).join('')+(ADM?'<button data-a=logout>⎋ Chiqish</button>':`<button class="${D.view=='login'?'on':''}" data-a=nav data-v=login>🔑 Boshlovchi kirishi</button>`);
+ let b;if(D.view=='new')b=newV(g);else if(D.view=='live')b=liveV();else if(D.view=='login')b=loginV();else if(D.view=='arc')b=arcV();else if(D.view=='sta')b=staV(g);else if(!g||!g.g)b='<div class=card>Avval “Oʻyin yaratish” boʻlimida oʻyin yarating yoki arxivdan tanlang.</div>';else b=D.view=='play'?playV(g):D.view=='res'?resV(g):staV(g);
+ $('mn').innerHTML=(g&&g.g&&!['new','arc','live','login'].includes(D.view)&&!(D.view=='sta'&&D.sta=='all')?hd(g):'')+(msg?`<div class="card wn">${msg}</div>`:'')+b}
+boot();
+</script></body></html>
