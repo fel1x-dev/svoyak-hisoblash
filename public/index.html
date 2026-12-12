@@ -53,7 +53,7 @@ tr.tie{background:#f3d98b66}.wn{background:#fff7e0;color:#7a5200;border-color:#f
 @media(max-width:760px){.app{flex-direction:column}aside{width:100%;height:auto;position:static;display:flex;overflow-x:auto;gap:4px;padding:10px}aside h1{display:none}aside button{white-space:nowrap;width:auto}main{padding:14px}.f2{grid-template-columns:1fr}}
 </style></head><body><div class="app"><aside id="sb"></aside><main id="mn"></main></div>
 <script>
-const NOM=[10,20,30,40,50],TT={group:3,semi:4,final:6},LB={group:'Yarim finalga',semi:'Finalga',final:'Podiumga'},SN={group:'Guruh bosqichi',semi:'Yarim final',final:'Final'},SL={setup:'Tayyorgarlik',group:'Guruh bosqichi',semi:'Yarim final',final:'Final',done:'Tugagan'};
+const NOM=[10,20,30,40,50],TT={group:3,semi:5,final:6},LB={group:'Yarim finalga',semi:'Finalga',final:'Podiumga'},SN={group:'Guruh bosqichi',semi:'Yarim final',final:'Final'},SL={setup:'Tayyorgarlik',group:'Guruh bosqichi',semi:'Yarim final',final:'Final',done:'Tugagan'};
 const FB={group:'Guruh oʻyinlari tugadi — yarim final guruhlarini tayyorlash',semi:'Yarim final tugadi — finalni tayyorlash',final:'Oʻyinni tugatish'};
 const NAV=[['new','＋ Oʻyin yaratish'],['live','🔴 Joriy oʻyinlar'],['play','▶ Oʻyin jadvali'],['res','🏆 Natijalar'],['sta','📊 Statistika'],['arc','🗂 Arxiv']];
 const today=new Date().toISOString().slice(0,10),$=i=>document.getElementById(i);
@@ -148,7 +148,7 @@ function mkSemi(g){const S=a=>[...a].sort((x,y)=>cmpL(x,y,3,3)),A=[[],[]],th=[],
  g.g.group.forEach((a,gi)=>{if(!a.length)return;const s=S(a);s.slice(0,2).forEach((p,r)=>A[(gi+r)%2].push(cp(p)));if(s[2])th.push(s[2])});
  shuf(quals(g,'group').filter(p=>th.some(t=>t.pid==p.pid))).forEach(p=>A[A[0].length<=A[1].length?0:1].push(cp(p)));return A}
 const parse=t=>t.split(/\r?\n/).map(s=>s.replace(/^\s*(\d+[\s.)\-:]+|[-•*]\s*)/,'').trim()).filter(Boolean);
-function place(g,n){if(g.type=='erudit'){const k=n.length>12?3:2;n=shuf(n);g.g={semi:[...Array(k).keys()].map(i=>n.filter((s,j)=>j%k==i).map(s=>mp(s,i)))};return}const cap=n.length>=25?6:5;n=shuf(n);g.g={group:[0,1,2,3,4,5].map(i=>n.slice(i*cap,i*cap+cap).map(s=>mp(s,i)))}}
+function place(g,n){if(g.type=='erudit'){const k=n.length>12?3:2;n=shuf(n);g.g={semi:[...Array(k).keys()].map(i=>n.filter((s,j)=>j%k==i).map(s=>mp(s,i)))};return}n=shuf(n);const b=n.length/6|0,r=n.length%6;let k=0;g.g={group:[0,1,2,3,4,5].map(i=>{const c=b+(i<r?1:0),a=n.slice(k,k+c).map(s=>mp(s,i));k+=c;return a})}}
 function split(){const d=D.draft;let n=parse(d.raw);if(!d.date||!d.author.trim()||!n.length){msg='Sana, muallif ismi va oʻyinchilar roʻyxatini kiriting.';return}
  const lim=GT()=='erudit'?18:36;if(n.length>lim){n=n.slice(0,lim);msg=lim+' tadan ortiq kiritildi: faqat dastlabki '+lim+' tasi olindi.'}
  let g=G();if(!(g&&g.stage=='setup'&&(g.type||'svoyak')==GT()&&(g.champ||null)==(D.mode=='champ'?D.ch:null))){g={id:Date.now()};D.games.unshift(g);D.cur=g.id}
